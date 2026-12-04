@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   risk:
-    uses: JimmayVV/fleet-ci/.github/workflows/risk.yml@v1
+    uses: JimmayVV/fleet-ci/.github/workflows/risk.yml@v2
     with:
       # Paths that always need a human. Edit for this project.
       high-paths: |
@@ -19,4 +19,4 @@ jobs:
         **/billing/**
         **/checkout/**
   dependabot:
-    uses: JimmayVV/fleet-ci/.github/workflows/dependabot-automerge.yml@v1
+    uses: JimmayVV/fleet-ci/.github/workflows/dependabot-automerge.yml@v2

@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: JimmayVV/fleet-ci/.github/workflows/node-ci.yml@v1
+    uses: JimmayVV/fleet-ci/.github/workflows/node-ci.yml@v2
     with:
       package-manager: bun
       format-check: true
