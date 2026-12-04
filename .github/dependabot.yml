@@ -6,11 +6,8 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
-    groups:
-      build-tools:
-        patterns: ["vite*", "typescript*", "oxlint*", "oxfmt*"]
-      test-tools:
-        patterns: ["vitest*", "@playwright/*", "playwright*"]
+    # No groups: fleet-ci labels a grouped Dependabot PR risk:high, so it never
+    # auto-merges. One PR per package lets patch and minor bumps merge on green.
   - package-ecosystem: github-actions
     directory: /
     schedule:
