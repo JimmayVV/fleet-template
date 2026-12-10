@@ -7,7 +7,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint",
+    "lint": "oxlint --type-aware --deny-warnings",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "test": "vitest run",
@@ -15,7 +15,8 @@
   },
   "devDependencies": {
     "oxfmt": "latest",
-    "oxlint": "latest",
+    "oxlint": "^1.90.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "typescript": "latest",
     "vite": "latest",
     "vitest": "latest"

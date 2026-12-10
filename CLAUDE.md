@@ -5,7 +5,13 @@ One-line description of what this is and who it is for. Replace this.
 ## Stack
 
 bun, Vite, vitest, oxlint, oxfmt, TypeScript strict. `bun run verify` runs
-everything CI runs.
+everything CI runs, and it must finish with zero warnings.
+
+`tsconfig.json` adds `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`
+and the other strict flags beyond `strict`. `.oxlintrc.json` runs type-aware lint
+(oxlint-tsgolint) that fails on warnings. The rules ban `any`, type assertions other
+than `as const`, non-null `!`, floating promises, `useEffect` and friends, and every
+lint-disable or ts-ignore comment. Fix the code; don't relax a rule without asking.
 
 ## CI and merge policy
 
