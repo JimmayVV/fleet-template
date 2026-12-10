@@ -1,0 +1,114 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Type-aware rules (oxlint-tsgolint), zero exceptions, no disable comments. The React rules
+  // do nothing until a project uses React; keep them so a React project starts strict.
+  "options": {
+    "typeAware": true,
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "plugins": ["typescript", "unicorn", "oxc", "import", "react", "vitest", "promise"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "env": { "browser": true, "es2024": true },
+  "ignorePatterns": ["dist/**"],
+  "rules": {
+    // No type assertions except `as const`, and no non-null `!`.
+    "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }],
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-unsafe-type-assertion": "error",
+
+    // No `any`, explicit or leaking.
+    "typescript/no-explicit-any": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+
+    // No ts-comments and no lint-disable comments of any kind.
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "ts-check": false,
+        "ts-expect-error": true,
+        "ts-ignore": true,
+        "ts-nocheck": true
+      }
+    ],
+    "typescript/ban-tslint-comment": "error",
+    "eslint/no-warning-comments": [
+      "error",
+      {
+        "terms": ["oxlint-disable", "oxlint-enable", "eslint-disable", "eslint-enable"],
+        "location": "anywhere"
+      }
+    ],
+
+    // Type-aware correctness.
+    "typescript/strict-boolean-expressions": [
+      "error",
+      {
+        "allowString": false,
+        "allowNumber": false,
+        "allowNullableObject": false
+      }
+    ],
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      { "considerDefaultExhaustiveForUnions": false, "requireDefaultForNonUnion": true }
+    ],
+    // Off: it can't see that an exhaustive `switch` returns on every path, and TypeScript's
+    // noImplicitReturns already enforces the same thing with full type information.
+    "typescript/consistent-return": "off",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+
+    // No effects. Banned at the import and as React.* properties, with
+    // Oxlint's React effect rules as a second line of defense.
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "react",
+            "importNames": ["useEffect", "useLayoutEffect", "useInsertionEffect"],
+            "message": "Effects are banned. Derive state, use an event handler, a loader, or useSyncExternalStore."
+          }
+        ]
+      }
+    ],
+    "eslint/no-restricted-properties": [
+      "error",
+      { "object": "React", "property": "useEffect", "message": "Effects are banned." },
+      {
+        "object": "React",
+        "property": "useLayoutEffect",
+        "message": "Effects are banned."
+      },
+      {
+        "object": "React",
+        "property": "useInsertionEffect",
+        "message": "Effects are banned."
+      }
+    ],
+    "react/exhaustive-deps": "error",
+    "react/rules-of-hooks": "error",
+    "react/set-state-in-effect": "error",
+    "react/no-deriving-state-in-effects": "error",
+    "react/react-in-jsx-scope": "off",
+
+    // Default exports only where a framework or tool requires them (overrides below).
+    "import/no-default-export": "error"
+  },
+  "overrides": [
+    {
+      // Tool config files need a default export.
+      "files": ["*.config.ts"],
+      "rules": { "import/no-default-export": "off" }
+    }
+  ]
+}
